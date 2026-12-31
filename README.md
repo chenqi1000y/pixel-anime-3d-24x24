@@ -1,5 +1,6 @@
-﻿# 银杏广场 · Pixel Anime 3D · 24×24
+﻿# 银杏广场 · Pixel Anime 3D · 24×24（角色舞台 v2）
 
-Single-file Three.js micro-diorama prototype. All textures, foliage and props are generated in code; no external assets, no audio.
-Live: https://chenqi1000y.github.io/pixel-anime-3d-24x24/
-Source project: deliverables/pixel-anime-3d-24x24
+- 线上：https://chenqi1000y.github.io/pixel-anime-3d-24x24/
+- 美术研究总报告：https://chenqi1000y.github.io/pixel-anime-3d-24x24/art-study/ART_STUDY_REPORT.md
+- 参考视频逐帧统计、构图/明度热力图/色相分布等证据：/art-study/
+- 操作：WASD 走动主角 · 左键落点施放 · P 像素化 · T 阶梯着色 · G 粒度 · M 环境压层 · O 描边 · H 隐 HUD
