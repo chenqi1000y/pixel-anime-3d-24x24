@@ -1,0 +1,92 @@
+[
+ {
+  "id": "azure_wolf",
+  "file": "azure_wolf_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 194914,
+  "from": 4096
+ },
+ {
+  "id": "chicken",
+  "file": "chicken_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 151208,
+  "from": 4096
+ },
+ {
+  "id": "deer",
+  "file": "deer_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 141942,
+  "from": 4096
+ },
+ {
+  "id": "dwarf_sword",
+  "file": "dwarf_sword_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 210614,
+  "from": 4096
+ },
+ {
+  "id": "new_hero04",
+  "file": "new_hero04_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 244553,
+  "from": 4096
+ },
+ {
+  "id": "new_warrior",
+  "file": "new_warrior_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 264810,
+  "from": 4096
+ },
+ {
+  "id": "new_warrior3",
+  "file": "new_warrior3_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 333666,
+  "from": 4096
+ },
+ {
+  "id": "rabbit_boss",
+  "file": "rabbit_boss_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 174198,
+  "from": 4096
+ },
+ {
+  "id": "rabbit_boss2",
+  "file": "rabbit_boss2_base1024.jpg",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 214949,
+  "from": 4096
+ }
+]

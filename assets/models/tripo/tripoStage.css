@@ -1,0 +1,58 @@
+/* Pixel Anime 3D · Tripo 资产同台展示 · 注入到单文件站点，沿用站点暖纸/深棕描边配色 */
+#tripo-toggle { position:absolute; top:20px; left:50%; transform:translateX(-50%); z-index:12; pointer-events:auto; display:flex; align-items:center; gap:8px;
+  padding:8px 16px; font:800 13px "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif; color:#fff9e8; background:#5c4aa8; border:2px solid #2e225c; border-radius:9px; box-shadow:4px 4px 0 rgba(40,28,30,.3); cursor:pointer; letter-spacing:.5px; }
+#tripo-toggle:hover { background:#6a55bd; }
+#tripo-toggle .gem { width:11px; height:11px; transform:rotate(45deg); background:#77e0c1; border:1px solid #fff8; }
+#tripo-toggle small { font-weight:600; font-size:11px; opacity:.8; }
+#tripo-toggle.busy { background:#8a6c4d; border-color:#4b3524; cursor:progress; }
+#tripo-toggle.active { background:#4f853f; border-color:#34552d; }
+#hud.tripo-open #tripo-toggle { left:auto; right:22px; top:auto; bottom:20px; transform:none; }
+#hud.tripo-open .skills, #hud.tripo-open .hints { display:none; }
+
+#tripo-panel { position:absolute; top:20px; right:22px; bottom:20px; width:304px; z-index:13; display:none; flex-direction:column;
+  background:rgba(251,244,226,.96); border:2px solid #6b4a33; border-radius:10px; box-shadow:4px 4px 0 rgba(72,48,28,.26); pointer-events:auto; overflow:hidden;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif; color:#3f2c1d; }
+#hud.tripo-open #tripo-panel { display:flex; }
+.tp-head { padding:10px 12px 8px; background:linear-gradient(180deg,#f1e2c2,#e7d4ae); border-bottom:2px solid #6b4a33; }
+.tp-title { font:800 16px "Noto Serif SC","Songti SC","Microsoft YaHei",serif; letter-spacing:1px; display:flex; align-items:center; gap:8px; }
+.tp-title .gem { width:12px; height:12px; transform:rotate(45deg); background:#77e0c1; border:2px solid #2f6f73; }
+.tp-sub { margin-top:4px; font-size:11px; font-weight:600; color:#6f5842; line-height:1.5; }
+.tp-progress { margin-top:6px; height:8px; border:1.5px solid #6b4a33; border-radius:4px; background:#fbf4e2; overflow:hidden; }
+.tp-progress i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#4f853f,#77e0c1); transition:width .2s; }
+.tp-tabs { display:flex; gap:4px; padding:7px 8px 6px; border-bottom:1.5px dashed rgba(107,74,51,.35); flex-wrap:wrap; }
+.tp-tab { font:700 11px "Microsoft YaHei UI",sans-serif; padding:4px 8px; border:1.5px solid #8a6c4d; border-radius:6px; background:#efe0c2; color:#5b4632; cursor:pointer; }
+.tp-tab.active { background:#3f7a7a; color:#fff; border-color:#245252; }
+.tp-list { flex:1; overflow:auto; padding:8px 8px 10px; display:flex; flex-direction:column; gap:6px; }
+.tp-card { padding:6px 8px; border:1.5px solid #c9b48c; border-radius:8px; background:#fffaf0; }
+.tp-card.loaded { border-color:#4f853f; background:#f4f8ea; }
+.tp-card.loading { border-color:#8a6c4d; background:#faf1dc; }
+.tp-card.failed { border-color:#b23c3c; background:#fbeae4; }
+.tp-card.deferred { opacity:.78; border-style:dashed; }
+.tp-row { display:flex; align-items:center; gap:6px; }
+.tp-idx { width:18px; height:18px; flex:none; display:grid; place-items:center; border-radius:4px; font:800 10px Consolas,monospace; color:#fff; background:#6b4a33; }
+.tp-card.hero .tp-idx { background:#c0392b; } .tp-card.enemy .tp-idx { background:#3f7a3a; } .tp-card.weapon .tp-idx { background:#2f6fb0; } .tp-card.npcdemo .tp-idx { background:#7053c9; }
+.tp-name { font:800 13px "Microsoft YaHei UI",sans-serif; color:#33241a; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tp-name small { font:600 10px Consolas,monospace; color:#7c6448; margin-left:4px; }
+.tp-state { font:700 10px "Microsoft YaHei UI",sans-serif; padding:1px 6px; border-radius:5px; background:#e6d8ba; color:#5b4632; white-space:nowrap; }
+.tp-card.loaded .tp-state { background:#4f853f; color:#fff; } .tp-card.loading .tp-state { background:#b7791f; color:#fff; } .tp-card.failed .tp-state { background:#b23c3c; color:#fff; }
+.tp-meta { margin-top:3px; font:600 10px Consolas,"Microsoft YaHei UI",monospace; color:#7a6852; line-height:1.45; }
+.tp-actions { margin-top:4px; display:flex; gap:5px; flex-wrap:wrap; }
+.tp-btn { font:700 10.5px "Microsoft YaHei UI",sans-serif; padding:3px 7px; border:1.5px solid #8a6c4d; border-radius:5px; background:#f1dfb8; color:#4b3524; cursor:pointer; }
+.tp-btn:hover { background:#f9ebcf; } .tp-btn:disabled { opacity:.45; cursor:default; }
+.tp-btn.primary { background:#4f853f; color:#fff; border-color:#34552d; }
+.tp-foot { padding:6px 10px 8px; border-top:1.5px solid #c9b48c; font:600 10.5px "Microsoft YaHei UI",sans-serif; color:#6b5640; background:#f6ecd4; }
+#tripo-toast { position:absolute; left:50%; bottom:66px; transform:translateX(-50%); z-index:30; display:none; padding:7px 14px; border-radius:8px; background:rgba(46,34,22,.9); color:#fff4dc; font:700 12px "Microsoft YaHei UI",sans-serif; pointer-events:none; white-space:nowrap; }
+#tripo-toast.show { display:block; }
+@media (max-width:760px) { #tripo-panel { width:246px; } #tripo-toggle { top:64px; } }
+
+/* ── 3D 展品铭牌：用 DOM 投影到每个加载好的资产脚下（仅 Tripo 模式显示）── */
+#tripo-labels { position:absolute; inset:0; z-index:11; pointer-events:none; display:none; overflow:hidden; }
+#hud.tripo-open #tripo-labels { display:block; }
+#hud.hidden #tripo-labels { display:none; }
+.tp-label { position:absolute; transform:translate(-50%, -100%); padding:2px 8px 3px; border-radius:6px; white-space:nowrap; text-align:center;
+  background:rgba(35,26,38,.86); color:#fff7e4; border:1px solid rgba(255,230,170,.55); box-shadow:0 2px 0 rgba(0,0,0,.25); font:700 11px "Microsoft YaHei UI","Microsoft YaHei",sans-serif; line-height:1.25; }
+.tp-label b { font-weight:800; letter-spacing:.5px; }
+.tp-label small { display:block; font:600 9.5px Consolas,monospace; color:#ffd28a; opacity:.9; }
+.tp-label.hero { background:rgba(140,40,34,.92); border-color:#ffd28a; }
+.tp-label.weapon { background:rgba(34,62,96,.92); border-color:#a5d0ff; }
+.tp-label.enemy { background:rgba(34,74,40,.9); border-color:#a6e1a0; }

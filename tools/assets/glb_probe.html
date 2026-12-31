@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html><head><meta charset="utf-8"><title>Tripo GLB orientation probe</title><base href="/"><style>html,body{margin:0;background:#e9eef2}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+window.__GLB_PROBE_RESULT__ = {};
+const params = new URLSearchParams(location.search);
+const manifest = await (await fetch('/site/assets/models/tripo/models_manifest.json')).json();
+const files = manifest.models.map(m => m.file);
+const VW = 300, VH = 380, COLS = 4, ROWS = 4; const perPage = COLS * ROWS;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(VW, VH); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0xffffff, 0);
+const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f9a, 2.2)); const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(2, 4, 3); scene.add(key);
+const loader = new GLTFLoader();
+window.__GLB_PROBE_PROGRESS__ = []; window.__GLB_PROBE_RESULT__.files = {};
+const views = [['front+Z (model +Z faces camera)', [0, 0.45, 3]], ['right side from +X', [3, 0.45, 0]], ['back from -Z', [0, 0.45, -3]], ['left side from -X', [-3, 0.45, 0]]];
+for (const file of files) {
+  try {
+    const gltf = await loader.loadAsync('/site/assets/models/tripo/mir2-' + file.replace(/_([0-9a-f]{8})\.glb$/, '.glb').replace('medieval_knight_f4897d79.glb','medieval_knight.glb'));
+    const model = gltf.scene; scene.add(model); model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model); const size = box.getSize(new THREE.Vector3()); const ctr = box.getCenter(new THREE.Vector3());
+    const info = { size: size.toArray().map(v => +v.toFixed(4)), min: box.min.toArray().map(v => +v.toFixed(4)), max: box.max.toArray().map(v => +v.toFixed(4)), center: ctr.toArray().map(v => +v.toFixed(4)), meshes: [], bones: 0, anims: gltf.animations.length };
+    model.traverse(o => { if (o.isMesh) info.meshes.push({ name: o.name, skinned: !!o.isSkinnedMesh, verts: o.geometry.attributes.position.count, tris: (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3, hasMap: !!o.material.map, mapSize: o.material.map ? [o.material.map.image.width, o.material.map.image.height] : null, doubleSide: o.material.side === THREE.DoubleSide, roughness: o.material.roughness, metalness: o.material.metalness, hasNormalMap: !!o.material.normalMap, hasMR: !!o.material.roughnessMap }); if (o.isBone) info.bones++; });
+    info.boneNames = []; model.traverse(o => { if (o.isBone && info.boneNames.length < 8) info.boneNames.push(o.name); });
+    info.canvasIndex = files.indexOf(file);
+    window.__GLB_PROBE_RESULT__.files[file] = info;
+    // render 4 views
+    const maxD = Math.max(size.x, size.y, size.z);
+    const span = Math.max(size.y * 0.62, maxD * 0.36) * 2.05;
+    const cam = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, 0.01, 50);
+    info.canvasIndex = files.indexOf(file);
+    for (let c = 0; c < COLS; c++) {
+      const pos = new THREE.Vector3(...views[c][1]).normalize().multiplyScalar(5 + maxD).add(new THREE.Vector3(ctr.x, ctr.y, ctr.z));
+      cam.position.copy(pos); cam.lookAt(ctr); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      renderer.clear(); renderer.render(scene, cam);
+      if (!info.images) info.images = [];
+      // store small jpeg per view as data URLs (composited later on 2D canvas)
+      info.images.push(renderer.domElement.toDataURL('image/jpeg', 0.9));
+    }
+    info.ready = true; scene.remove(model);
+  } catch (e) { window.__GLB_PROBE_RESULT__.files[file] = { error: String(e).slice(0, 400) }; }
+  window.__GLB_PROBE_PROGRESS__.push(file);
+}
+window.__GLB_PROBE_RESULT__.done = true;
+</script></body></html>
+
+

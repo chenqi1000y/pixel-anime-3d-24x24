@@ -10,3 +10,4 @@
 - 参考视频逐帧统计、构图/明度热力图/色相分布等证据：/art-study/
 - 操作：WASD 走动主角 · 左键落点施放 · P 像素化 · T 阶梯着色 · G 粒度 · M 环境压层 · O 描边 · H 隐 HUD
 
+- **Tripo 实测舞台**（16 个真实 GLB，点站内顶部「加载 Tripo 实测」按钮进入）：详见 [assets/models/tripo/README_Tripo.md](./assets/models/tripo/README_Tripo.md)
